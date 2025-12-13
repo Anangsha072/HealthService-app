@@ -1,6 +1,6 @@
 # HealthService App
 
-A full-stack Flask application that helps users find healthcare services, hospitals, doctors, nursing services, elder care, and diagnostic centers based on location. The app integrates a PostgreSQL database for user authentication and data storage, and uses the OpenStreetMap Overpass API for location-based service search.
+**A full-stack Flask application that helps users find healthcare services, hospitals, doctors, nursing services, elder care, and diagnostic centers based on location. The app integrates a PostgreSQL database for user authentication and data storage, and uses the OpenStreetMap Overpass API for location-based service search**.
 ---
 
 ## Features
@@ -71,20 +71,15 @@ Open your browser at http://localhost:5000
 Register a User
 POST /register with JSON body:
 
-{
-  "email": "user@example.com",
-  "password": "password123",
-  "role": "user"
-}
+<img width="251" height="142" alt="image" src="https://github.com/user-attachments/assets/c9fd64c7-df44-4cf0-b55e-05069840810f" />
+
 
 
 Login
 POST /login with JSON body:
 
-{
-  "email": "user@example.com",
-  "password": "password123"
-}
+<img width="242" height="111" alt="image" src="https://github.com/user-attachments/assets/4e555f80-065a-430b-8954-c522aba3fd7b" />
+
 
 
 Search Healthcare Services
@@ -92,18 +87,8 @@ GET /search?type=hospital&location=28.6139,77.2090&radius=5000
 
 Response example:
 
-[
-  {
-    "id": 123456,
-    "lat": 28.614,
-    "lon": 77.209,
-    "tags": {
-      "name": "City Hospital",
-      "amenity": "hospital",
-      "phone": "+911234567890"
-    }
-  }
-]
+<img width="257" height="302" alt="image" src="https://github.com/user-attachments/assets/81663c0b-fda8-4152-aa9b-1bc4b02afaa2" />
+
 
 
 ## Deployment:
