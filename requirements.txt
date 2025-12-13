@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Cors
+python-dotenv
+
+Werkzeug
+SQLAlchemy
+gunicorn
+
+psycopg2-binary
+requests

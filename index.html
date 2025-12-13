@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Healthcare Services</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Healthcare Services</h1>
+
+        <div class="row mt-4">
+            <!-- Login Form -->
+            <div class="col-md-6">
+                <h3>Login</h3>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email address</label>
+                        <input type="email" class="form-control" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="col-md-6">
+                <h3>Register</h3>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerEmail">Email address</label>
+                        <input type="email" class="form-control" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" class="form-control" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerRole">Role</label>
+                        <select class="form-control" id="registerRole" required>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <!-- Search Form -->
+            <div class="col-md-12">
+                <h3>Search Healthcare Services</h3>
+                <form id="searchForm">
+                    <div class="form-group">
+                        <label for="serviceType">Service Type</label>
+                        <select class="form-control" id="serviceType">
+                            <option value="hospital">Hospital</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="elder_care">Elder Care</option>
+                            <option value="nurse_service">Nurse Service</option>
+                            <option value="diagnostic_center">Diagnostic Center</option>
+                            <option value="emergency">Emergency Services</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location (Latitude,Longitude)</label>
+                        <input type="text" class="form-control" id="location" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+
+                <div id="searchResults" class="mt-4"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+        function showError(err) {
+            if (err.response && err.response.data && err.response.data.error) {
+                alert(err.response.data.error);
+            } else {
+                alert("Something went wrong. Check console.");
+                console.error("Full error:", err);
+            }
+        }
+
+        // ------------------ LOGIN ------------------
+        $('#loginForm').submit(function(e) {
+            e.preventDefault();
+            axios.post('/login', {
+                email: $('#loginEmail').val(),
+                password: $('#loginPassword').val()
+            })
+            .then(res => {
+                alert(res.data.message);
+                $('#loginForm')[0].reset();
+            })
+            .catch(showError);
+        });
+
+        // ------------------ REGISTER ------------------
+        $('#registerForm').submit(function(e) {
+            e.preventDefault();
+            axios.post('/register', {
+                email: $('#registerEmail').val(),
+                password: $('#registerPassword').val(),
+                role: $('#registerRole').val()
+            })
+            .then(res => {
+                alert(res.data.message);
+                $('#registerForm')[0].reset();
+            })
+            .catch(showError);
+        });
+
+        // ------------------ SEARCH ------------------
+        $('#searchForm').submit(function(e) {
+            e.preventDefault();
+            axios.get('/search', {
+                params: {
+                    type: $('#serviceType').val(),
+                    location: $('#location').val()
+                }
+            })
+            .then(res => {
+                const results = res.data;
+                if (!results.length) {
+                    $('#searchResults').html('<p>No results found.</p>');
+                    return;
+                }
+
+                let html = '<ul class="list-group">';
+                results.forEach(r => {
+                    html += `
+                        <li class="list-group-item">
+                            <strong>${r.tags.name || "Unnamed"}</strong><br>
+                            Lat: ${r.lat || "N/A"} | Lon: ${r.lon || "N/A"}<br>
+                            ${r.tags.amenity ? "Amenity: " + r.tags.amenity : ""}
+                        </li>`;
+                });
+                html += '</ul>';
+
+                $('#searchResults').html(html);
+            })
+            .catch(showError);
+        });
+    </script>
+
+</body>
+</html>
+
